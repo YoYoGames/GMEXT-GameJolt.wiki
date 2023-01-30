@@ -1,41 +1,38 @@
-# AdMob
+<a id="top"></a>
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
 
-This is the AdMob extension which provides functionality to developers to add Google Ads to their game. In this wiki you can find the full available API documentation and guides necessary to get started.
+# <a name="GameJolt_Extension">GameJolt Extension
 
-## Extension’s Features
+  ![](/images/GameJolt_Logo.png)
 
-* Enable test mode (development)
-* Request GDPR Consent
-* Target ads to your specific audience
-  * Under-age
-  * Children
-  * Max Rating system
-* Use 3 distinct types of ads:
-  * Banners (7 different banner types)
-  * Interstitial
-  * RewardedVideos
-* Allows ad volume control (including mute toggle)
+  By implementing the Game Jolt Game API you can add trophies, leaderboards, cloud data storage, and sessions to your games to get players coming back for more!
+  See the [official page](https://gamejolt.com/game-api/doc) for more documentation
 
-## Guides
+## Setup
 
-Before you start using this extension make sure to follow our [Setup](Setup) guide. Which will get you up and running.
+  Follow these guides to get yourself going on everything you need for your new game.
 
-To get started using this extension, follow the [Quick Start Guide](Quick%20Start%20Guide).
-
-For the recommended workflow see the [Workflow](Workflow) page.
+* [GameJolt Setup](GameJolt_Setup)
+* [Project Setup](Project_Setup)
 
 ## Modules
 
-The following are the available modules from the AdMob API:
+  This Game API presents a variety of modules that can be used to push your game to the next level. These are the included modules:
 
-* [General](General)
-* [Consent](Consent)
-* [Targeting](Targeting)
-* [Banner](Banner)
-* [Interstitial](Interstitial)
-* [Rewarded Video](Rewarded%20Video)
-* [Rewarded Interstitial](Rewarded%20Interstitial)
+* [Users](Users#Users) (use for user authentication, :warning: REQUIRED)
+* [DataStorage](DataStorage#Could_Data_Storage)
+* [Friends](Friends#Friends)
+* [Scores](Scores#Scores)
+* [Sessions](Sessions#Sessions)
+* [Time](Time#Time)
+* [Trophies](Trophies#Trophies)
 
-## Constants
+> **:information_source: NOTE**
+>
+> This API uses structs as a way to maintain and organize data that is returned by the GameJolt Server. Please check the Structs Overview section for more information. The structs&#39; information will also be referenced inside the respective methods that use/return that given struct.
 
-All constants used by this extension are listed on the [Constants](Constants) page.
+
+<br><br>
+
+---
