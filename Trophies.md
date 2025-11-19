@@ -1,60 +1,79 @@
 <a id="top"></a>
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="Trophies">Trophies
+# **Trophies**
 
-  Feed into your player base&#39;s hunger for trophy hunting. Trophies will sync to their Game Jolt profile for all to see as badges of honor.
+Feed into your player base's hunger for trophy hunting. Trophies will sync to their Game Jolt profile for all to see as badges of honor.
 
 ## Functions
 
-  The following functions are provided for working with trophies:
+The following functions are provided for working with trophies:
 
-* [GameJolt_Trophies_Fetch](#GameJolt_Trophies_Fetch)
-* [GameJolt_Trophies_Fetch_All](#GameJolt_Trophies_Fetch_All)
-* [GameJolt_Trophies_Remove](#GameJolt_Trophies_Remove)
-* [GameJolt_Trophies_Update](#GameJolt_Trophies_Update)
+* [GameJolt_Trophies_Fetch](trophies#gamejolt_trophies_fetch)
+* [GameJolt_Trophies_Fetch_All](trophies#gamejolt_trophies_fetch_all)
 
 ## Structs
 
-  Extra details on structs that are returned as trophy fetching results:
+Extra details on structs that are returned as trophy fetching results:
 
-* [TrophyData](#TrophyData)
+* [TrophyData](trophies#trophydata)
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GameJolt_Trophies_Fetch">GameJolt_Trophies_Fetch
+# GameJolt_Trophies_Fetch
 
-  This function fetches a trophy data (see [TrophyData](#TrophyData)).
-  This is an asynchronous function that will trigger either the `callback_success` method (if task is successful) or the `callback_failed` method (if task fails).
+This function fetches a trophy data (see [TrophyData](trophies#trophydata)).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GameJolt_Trophies_Fetch(trophy_id, [callback_success], [callback_failed])
-```
+> ```gml
+> GameJolt_Trophies_Fetch(trophy_id, callback_success=undefined, callback_failed=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|trophy_id|real|The trophy identifier|
-|callback_success|function|The callback function executed if the request succeeds (a [TrophyData](#TrophyData) struct is passed as argument) :eight_pointed_black_star: OPTIONAL|
-|callback_failed|function|The callback function executed if the request fails (error message is passed as argument) :eight_pointed_black_star: OPTIONAL|
+|trophy_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The trophy identifier|
+|callback_success|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request succeeds|
+|callback_failed|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request fails|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Triggered when the request succeeds
+
+|Key|Type|Description|
+|----|----|----|
+|trophy_data|[TrophyData](trophies#trophydata)|The trophy data|
+
+<br>
+
+> [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Triggered when the request fails
+
+|Key|Type|Description|
+|----|----|----|
+|error_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message|
 
 <br>
 
@@ -72,45 +91,70 @@ GameJolt_Trophies_Fetch(myTropyID,
         var _achieved = _trophyData.achieved;
 
         show_debug_message("Trophy info: " + string(_trophyData));
-    });
-
+    }
+);
 ```
-  The code sample above will fetch a single trophy data (see [TrophyData](#TrophyData)) and print it to the debugger if the task succeeds.
+The code sample above will fetch a single trophy data (see [TrophyData](trophies#trophydata)) and print it to the debugger if the task succeeds.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GameJolt_Trophies_Fetch_All">GameJolt_Trophies_Fetch_All
+# GameJolt_Trophies_Fetch_All
 
-  This function fetches an array of trophy data (see [TrophyData](#TrophyData)).
-  This is an asynchronous function that will trigger either the `callback_success` method (if task is successful) or the `callback_failed` method (if task fails).
+This function fetches an array of trophy data (see [TrophyData](trophies#trophydata)).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GameJolt_Trophies_Fetch_All(achieved, [callback_success], [callback_failed])
-```
+> ```gml
+> GameJolt_Trophies_Fetch_All(achieved, callback_success=undefined, callback_failed=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|achieved|boolean|Whether or not to fetch only achieved trophies|
-|callback_success|function|The callback function executed if the request succeeds (array of [TrophyData](#TrophyData) structs is passed as argument) :eight_pointed_black_star: OPTIONAL|
-|callback_failed|function|The callback function executed if the request fails (error message is passed as argument) :eight_pointed_black_star: OPTIONAL|
+|achieved|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not to fetch only achieved trophies|
+|callback_success|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request succeeds|
+|callback_failed|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request fails|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Triggered when the request succeeds
+
+|Key|Type|Description|
+|----|----|----|
+|trophy_data|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [TrophyData](trophies#trophydata)|An array holding all trophy data|
+
+<br>
+
+> [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Triggered when the request fails
+
+|Key|Type|Description|
+|----|----|----|
+|error_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message|
 
 <br>
 
@@ -130,128 +174,37 @@ GameJolt_Trophies_Fetch_All(true,
         var _achieved = _trophyData.achieved;
 
         show_debug_message("Trophy info: " + string(trophiesArray));
-    });
-
+    }
+);
 ```
-  The code sample above will fetch all achieved trophies (see [TrophyData](#TrophyData)) and print it to the debugger if the task succeeds.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="GameJolt_Trophies_Remove">GameJolt_Trophies_Remove
-
-  This function removes a previously achieved trophy for a particular user.
-  This is an asynchronous function that will trigger either the `callback_success` method (if task is successful) or the `callback_failed` method (if task fails).
+The code sample above will fetch all achieved trophies (see [TrophyData](trophies#trophydata)) and print it to the debugger if the task succeeds.
 
 <br>
 
-**Syntax:**
+<br>
 
-```gml
-GameJolt_Trophies_Remove(trophy_id, [callback_success], [callback_failed])
-```
+---
 
-|Argument|Type|Description|
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# TrophyData
+
+This struct contains details that describe a trophy.
+
+This struct is referenced by the following functions:
+
+* [GameJolt_Trophies_Fetch](trophies#gamejolt_trophies_fetch)
+* [GameJolt_Trophies_Fetch_All](trophies#gamejolt_trophies_fetch_all)
+
+<br>
+
+|Member|Type|Description|
 |----|----|----|
-|trophy_id|string|The trophy identifier|
-|callback_success|function|The callback function executed when the request succeeds :eight_pointed_black_star: OPTIONAL|
-|callback_failed|function|The callback function executed if the request fails (error message is passed as argument) :eight_pointed_black_star: OPTIONAL|
+|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the trophy|
+|title|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The title of the trophy on the site|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The trophy description text|
+|difficulty|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Either `"Bronze"`, `"Silver"`, `"Gold"` or `"Platinum"`|
+|image_url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URL of the trophy's thumbnail image|
+|achieved|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) or [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Date/time when the trophy was achieved by the user, or `false` if they haven't achieved it yet|
 
 <br>
-
-**Returns:**
-
-```gml
-N/A
-```
-
-<br>
-
-**Example:**
-
-```gml
-if (cheating == true)
-    GameJolt_Trophies_Remove(trophyID, function() { show_message_async("You were caught cheating!"); });
-```
-  The code sample above checks if the variable cheating is `true` and if so it removes the current trophy from the user and prints a message that he was caught cheating.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="GameJolt_Trophies_Update">GameJolt_Trophies_Update
-
-  This function sets a trophy as achieved for a particular user.
-  This is an asynchronous function that will trigger either the `callback_success` method (if task is successful) or the `callback_failed` method (if task fails).
-
-<br>
-
-**Syntax:**
-
-```gml
-GameJolt_Trophies_Update(trophy_id, [callback_success], [callback_failed])
-```
-
-|gument|Type|Description|
-|----|----|----|
-|trophy_id|string|The trophy identifier|
-|callback_success|function|The callback function executed when the request succeeds :eight_pointed_black_star: OPTIONAL|
-|callback_failed|function|The callback function executed if the request fails (error message is passed as argument) :eight_pointed_black_star: OPTIONAL|
-
-<br>
-
-**Returns:**
-
-```gml
-N/A
-```
-
-<br>
-
-**Example:**
-
-```gml
-if (completeGame == true)
-    GameJolt_Trophies_Update(trophyID, function() { show_message_async("You reached the end of the game!"); });
-```
-  The code sample above checks if the user completed tjat game it updates the current trophy and prints a congratulations message.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="TrophyData">TrophyData
-
-  This struct is returned as an async result of the call to the following API function calls:
-
-* [GameJolt_Trophies_Fetch](#GameJolt_Trophies_Fetch)
-* [GameJolt_Trophies_Fetch_All](#GameJolt_Trophies_Fetch_All)
-
-  and it contains details that describe a trophy.
-
-|Property|Type|Description|
-|----|----|----|
-|id|real|The ID of the trophy.|
-|title|string|The title of the trophy on the site.|
-|description|string|The trophy description text.|
-|difficulty|string|Either `"Bronze"`, `"Silver"`, `"Gold"` or `"Platinum"`.|
-|image_url|string|The URL of the trophy's thumbnail image.|
-|achieved|boolean/ string|Date/time when the trophy was achieved by the user, or `false` they haven't achieved it yet.|
-
-
-<br><br>
-
----

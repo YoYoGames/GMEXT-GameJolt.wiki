@@ -1,56 +1,77 @@
 <a id="top"></a>
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="Time">Time
+# **Time**
 
-  Never miss the beat with a simple query to the server for precise time information.
+Never miss the beat with a simple query to the server for precise time information.
 
 ## Functions
 
-  The following function is provided for working with time:
+The following function is provided for working with time:
 
-* [GameJolt_Time](#GameJolt_Time)
+* [GameJolt_Time](time#gamejolt_time)
 
 ## Structs
 
-  Extra details on structs that are returned as time fetching results:
+Extra details on structs that are returned as time fetching results:
 
-* [TimeData](#TimeData)
+* [TimeData](time#timedata)
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GameJolt_Time">GameJolt_Time
+# GameJolt_Time
 
-  This function queries the time of the Game Jolt server.
-  This is an asynchronous function that will trigger either the `callback_success` method (if task is successful) or the `callback_failed` method (if task fails).
+This function queries the time of the Game Jolt server.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GameJolt_Time([callback_success], [callback_failed])
-```
+> ```gml
+> GameJolt_Time(callback_success=undefined, callback_failed=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|callback_success|function|The callback function executed if the request succeeds (a [TimeData](#TimeData) struct is passed as argument) :eight_pointed_black_star: OPTIONAL|
-|callback_failed|function|The callback function executed if the request fails (error message is passed as argument) :eight_pointed_black_star: OPTIONAL|
+|callback_success|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request succeeds|
+|callback_failed|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request fails|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Triggered when the request succeeds
+
+|Key|Type|Description|
+|----|----|----|
+|time_data|[TimeData](time#timedata)|An array holding time data|
+
+<br>
+
+> [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Triggered when the request fails
+
+|Key|Type|Description|
+|----|----|----|
+|error_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message|
 
 <br>
 
@@ -72,39 +93,38 @@ GameJolt_Time(function(timeData)
         {
             show_debug_message("It's too late, time to go to sleep!");
         }
-    });
-
+    }
+);
 ```
-  The code sample above queries the time for the Game Jolt server and if it is too late show a sleeping message.
+The code sample above queries the time for the Game Jolt server and if it is too late show a sleeping message.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="TimeData">TimeData
+# TimeData
 
-  This struct is returned as an async result of the call to the following API function calls:
+This struct contains details that describe the current time.
 
-* [GameJolt_Time](#GameJolt_Time)
+This struct is referenced by the following functions:
 
-  and it contains details that describe the current time.
+* [GameJolt_Time](time#gamejolt_time)
 
-|Property|Type|Description|
+<br>
+
+|Member|Type|Description|
 |----|----|----|
-|timestamp|real|The UNIX time stamp (in seconds) representing the server's time.|
-|timezone|string|The timezone of the server (example: `"America/New_York"`)|
-|year|real|The current year.|
-|month|real|The current month.|
-|day|real|The day of the month.|
-|hour|real|The hour of the day.|
-|minute|real|The minute of the hour.|
-|second|real|The seconds of the minute.|
+|timestamp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UNIX time stamp (in seconds) representing the server's time|
+|timezone|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The timezone of the server (example: `"America/New_York"`)|
+|year|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current year|
+|month|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current month|
+|day|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The day of the month|
+|hour|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The hour of the day|
+|minute|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The minute of the hour|
+|second|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The seconds of the minute|
 
-
-<br><br>
-
----
+<br>
