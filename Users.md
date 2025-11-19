@@ -411,7 +411,8 @@ GameJolt_User_LogIn(user, token,
     function(message)
     {
         show_message_async("Error: " + message);
-    });
+    }
+);
 ```
 The code sample above will log in a user to a specific game using the game token for that game. After a successful login it creates an instance of `objPlayer` in the room (using the [instance_create_depth](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/instance_create_depth.htm) function), otherwise it will display an error message.
 

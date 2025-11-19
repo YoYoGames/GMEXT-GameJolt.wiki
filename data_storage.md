@@ -476,6 +476,7 @@ Triggered when the request fails
 
 **Example:**
 
+```gml
 GameJolt_DataStorage_Remove("gameoverCount",
     function()
     {
@@ -486,6 +487,7 @@ GameJolt_DataStorage_Remove("gameoverCount",
         show_message_async(message);
     }
 );
+```
 In the code sample above we perform an action to remove a key (`"gameoverCount"`) from the **global data storage**. We then provide two methods that will display the success of failure of the task.
 
 <br>
@@ -664,7 +666,7 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The identifier key of the data|
 |data|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) or [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm) or [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|The data value used by the operation|
-|operation|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The operation to be performed with the provided data (see [Operations Table](#Operations_Table))|
+|operation|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The operation to be performed with the provided data (see [Operations Table](#operations-table))|
 |callback_success|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request succeeds|
 |callback_failed|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request fails|
 
@@ -740,7 +742,7 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The identifier key of the data|
 |data|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) or [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm) or [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|The data value used by the operation|
-|operation|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The operation to be performed with the provided data (see [Operations Table](#Operations_Table))|
+|operation|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The operation to be performed with the provided data (see [Operations Table](#operations-table))|
 |callback_success|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request succeeds|
 |callback_failed|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function executed if the request fails|
 

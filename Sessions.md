@@ -2,7 +2,7 @@
 
 # **Sessions**
 
-Track when and how long each player is active in your game. You can then view stats such as avg. play time per session, total time played across users, and even see how many people are playing your game in real time.
+Track when and how long each player is active in your game. You can then view stats such as average play time per session, total time played across users, and even see how many people are playing your game in real time.
 
 ## Functions
 
